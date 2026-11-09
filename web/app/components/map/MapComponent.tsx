@@ -17,8 +17,8 @@ export default function MapComponent() {
 
         const map = new Map({
             container: mapContainerRef.current,
-            zoom: 1,
-            center: [0, 0],
+            zoom: 1.5,
+            center: [1, 5],
             style: { 
                 "version": 8,
                 "sources": {
@@ -47,7 +47,12 @@ export default function MapComponent() {
     return (
         <div
             ref={mapContainerRef}
-            style={{ width: '100%', height: '500px' }}
+            style={{ 
+                position: 'absolute',
+                inset: '0',
+                width: '100vw', 
+                height: '100vh', 
+            }}
         />
     ); 
 }
