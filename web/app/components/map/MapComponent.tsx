@@ -2,8 +2,14 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import {Map} from 'maplibre-gl';
+import { Map, setWorkerUrl } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
+
+// Load The Worker From Public Folder For Self Hosting
+if (typeof window !== 'undefined') {
+    setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
+}
+
 
 export default function MapComponent() {
 
@@ -17,8 +23,8 @@ export default function MapComponent() {
 
         const map = new Map({
             container: mapContainerRef.current,
-            zoom: 1.5,
-            center: [1, 5],
+            zoom: 1.4,
+            center: [1, 25],
             style: { 
                 "version": 8,
                 "sources": {
