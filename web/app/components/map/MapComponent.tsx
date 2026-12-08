@@ -10,10 +10,9 @@ if (typeof window !== 'undefined') {
     setWorkerUrl('/maplibre/maplibre-gl-worker.mjs');
 }
 
-
 export default function MapComponent() {
 
-    // Reference The Map HTML Element In The Browser - Start As null Because The Element Has Not Yet Been Rendered By Return
+    // Reference The Map HTML Element In The Browser, Starting As null Because The Element Has Not Yet Been Rendered By Return
     const mapContainerRef = useRef(null);
 
     useEffect(() => {
@@ -22,27 +21,10 @@ export default function MapComponent() {
         if(!mapContainerRef.current) return;
 
         const map = new Map({
-            container: mapContainerRef.current,
+            container: mapContainerRef.current, 
             zoom: 1.4,
             center: [1, 25],
-            style: { 
-                "version": 8,
-                "sources": {
-                    "satellite": {
-                        "type": "raster",
-                        // FIND MORE RECENT & BETTER RENDERING SATELLITE TILES 
-                        "tiles": [
-                            "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg" 
-                        ],
-                        "tileSize": 256, 
-                    }
-                },
-                "layers": [{
-                    "id": "satellite",
-                    "type": "raster",
-                    "source": "satellite",
-                }]
-            }
+            style: 'https://tiles.openfreemap.org/styles/liberty'
         });
 
         // Remove The Map Instance When The Page Is Closed To Prevent Memory Leaks
